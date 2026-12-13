@@ -1,0 +1,6 @@
+name = "criminalFineReplacement"
+version = "0.1.0"
+defaultTargets = ["CriminalFineReplacement"]
+
+[[lean_lib]]
+name = "CriminalFineReplacement"
