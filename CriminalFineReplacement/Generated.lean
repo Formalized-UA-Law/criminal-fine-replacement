@@ -322,7 +322,7 @@ def sanctions : List Sanction := [
   { line := 10269, fineLow := some 2000, fineHigh := 4000, term := 0 },
   { line := 10290, fineLow := some 4000, fineHigh := 6000, term := 0 },
   { line := 10296, fineLow := some 6000, fineHigh := 8000, term := 2 },
-  { line := 10311, fineLow := some 2500, fineHigh := 3000, term := 0 },
+  { line := 10311, fineLow := some 2500, fineHigh := 3000, term := 1 },
   { line := 10323, fineLow := some 2000, fineHigh := 4000, term := 0 },
   { line := 10347, fineLow := some 1000, fineHigh := 4000, term := 4 },
   { line := 10401, fineLow := some 1000, fineHigh := 4000, term := 2 },

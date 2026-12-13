@@ -150,15 +150,15 @@ OPENING_RE = re.compile(r"^кара(?:є|ю)ться штрафом ")
 FINE_RE = re.compile(
     r"^кара(?:є|ю)ться штрафом (?:(?:у|в) розмірі )?(?:від " + NUM + " до " + NUM + "|до " + NUM + "|" + NUM + ")" + NMDG
 )
-TERM = "(?:від " + NUM + " до " + NUM + "|до " + NUM + ") (?:років|року)"
+TERM = "(?:від " + NUM + " до " + NUM + "|до " + NUM + "|" + NUM + ") (?:років|року|рік)"
 YEARS_RE = re.compile("на строк " + TERM)
-IMPRISONMENT = "позбавленням волі на "
-OWN_TERM_RE = re.compile("позбавленням волі на строк " + TERM)
+IMPRISONMENT_RE = re.compile("(?<!довічним )позбавленням волі")
+OWN_TERM_RE = re.compile("позбавленням волі (?:на строк |строком на )?" + TERM)
 SAME_TERM = "позбавленням волі на той самий строк"
 
 
 def term_of(match: re.Match) -> int:
-    return number(match.group(2) or match.group(3))
+    return number(match.group(2) or match.group(3) or match.group(4))
 
 
 def sanction_in(soft: str) -> dict | None:
@@ -176,7 +176,7 @@ def sanction_in(soft: str) -> dict | None:
         low, high = None, number(fine.group(3))
     else:
         low = high = number(fine.group(4))
-    mentions = soft.count(IMPRISONMENT)
+    mentions = len(IMPRISONMENT_RE.findall(soft))
     term = None
     same = False
     if mentions > 1:
